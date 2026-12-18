@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* EduVoice – lavender glass theme.
+       Text is deep indigo on translucent white panels (≥ 7:1) so it stays readable for low-vision learners. */
+    --background: 232 78% 88%;
+    --foreground: 247 62% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 247 62% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 247 62% 17%;
+
+    --primary: 251 83% 54%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 252 100% 74%;
+
+    --secondary: 235 70% 94%;
+    --secondary-foreground: 247 62% 17%;
+
+    --muted: 235 60% 92%;
+    --muted-foreground: 247 34% 30%;
+
+    --accent: 168 85% 25%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 245 55% 82%;
+    --input: 0 0% 100%;
+    --ring: 251 83% 54%;
+
+    --radius: 1rem;
+
+    --focus-ring: 251 83% 54%;
+    --success: 152 70% 24%;
+    --warning: 30 95% 33%;
+
+    --voice-listening: 168 78% 38%;
+    --voice-speaking: 251 83% 54%;
+    --voice-idle: 245 30% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(251 83% 58%) 0%, hsl(268 80% 56%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.62), hsl(0 0% 100% / 0.34));
+    --gradient-hero:
+      radial-gradient(60rem 38rem at 8% -5%, hsl(266 90% 84% / 0.95), transparent 62%),
+      radial-gradient(52rem 40rem at 95% 5%, hsl(222 95% 76% / 0.95), transparent 60%),
+      radial-gradient(56rem 36rem at 35% 105%, hsl(284 80% 86% / 0.95), transparent 60%),
+      linear-gradient(160deg, #8a9bf2 0%, #aeb6f8 50%, #c6b6f4 100%);
+
+    --shadow-glow: 0 0 48px hsl(251 83% 60% / 0.35);
+    --shadow-card: 0 12px 40px -14px hsl(250 60% 35% / 0.38);
+    --shadow-button: 0 8px 20px -6px hsl(251 83% 50% / 0.55);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 247 62% 17%;
+    --sidebar-primary: 251 83% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 235 70% 94%;
+    --sidebar-accent-foreground: 247 62% 17%;
+    --sidebar-border: 245 55% 82%;
+    --sidebar-ring: 251 83% 54%;
+  }
+
+  /* Accessibility mode: flat, opaque panels, no blur, strong outlines */
+  :root.hc {
+    --background: 0 0% 100%;
+    --foreground: 250 70% 8%;
+    --muted-foreground: 250 50% 18%;
+    --border: 250 50% 25%;
+    --primary: 251 90% 42%;
+    --accent: 168 90% 17%;
+    --gradient-hero: linear-gradient(0deg, #f4f3ff, #f4f3ff);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Large, readable text for accessibility */
+  html {
+    font-size: 18px;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-4 ring-primary ring-offset-2 ring-offset-white;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .skip-link {
+    @apply absolute -top-full left-4 z-50 bg-primary text-primary-foreground px-6 py-3 rounded-2xl font-semibold;
+    transition: top 0.3s ease;
+  }
+
+  .skip-link:focus {
+    @apply top-4;
+  }
+}
+
+@layer components {
+  /* ---------- Glass surfaces ---------- */
+  .glass {
+    background: var(--gradient-card);
+    border: 1.5px solid hsl(0 0% 100% / 0.72);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-card), inset 0 1px 0 hsl(0 0% 100% / 0.85);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+  }
+
+  .glass-soft {
+    background: hsl(0 0% 100% / 0.5);
+    border: 1.5px solid hsl(0 0% 100% / 0.8);
+    border-radius: 1.25rem;
+    box-shadow: 0 6px 18px -10px hsl(250 60% 35% / 0.4);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: hsl(235 80% 96% / 0.92);
+    }
+  }
+
+  :root.hc .glass,
+  :root.hc .glass-soft {
+    background: #fff;
+    border: 2px solid hsl(250 50% 25%);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Text and number fields (≥ 3:1 outline against the panel) */
+  .field {
+    @apply w-full rounded-2xl bg-white text-foreground placeholder:text-muted-foreground;
+    border: 2px solid hsl(250 38% 48%);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field:focus {
+    @apply border-primary ring-4 ring-primary/30 outline-none;
+  }
+
+  /* Feature / answer tiles used inside modes */
+  .voice-card {
+    @apply rounded-2xl p-5 transition-all duration-200 ease-out;
+    background: hsl(0 0% 100% / 0.58);
+    border: 1.5px solid hsl(0 0% 100% / 0.85);
+    box-shadow: 0 8px 22px -14px hsl(250 60% 35% / 0.5);
+  }
+
+  .voice-card:hover {
+    background: hsl(0 0% 100% / 0.85);
+    border-color: hsl(var(--primary));
+    transform: translateY(-2px);
+  }
+
+  .voice-card:focus-within {
+    @apply border-primary ring-4 ring-primary/30;
+  }
+
+  :root.hc .voice-card {
+    background: #fff;
+    border: 2px solid hsl(250 50% 25%);
+  }
+
+  .icon-btn {
+    @apply p-3 rounded-full text-foreground transition-all duration-200;
+    background: hsl(0 0% 100% / 0.7);
+    border: 1.5px solid hsl(0 0% 100% / 0.9);
+  }
+
+  .icon-btn:hover,
+  .icon-btn:focus-visible {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .btn-accessible {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .voice-pulse {
+    animation: voicePulse 1.5s ease-in-out infinite;
+  }
+
+  .voice-wave {
+    animation: voiceWave 0.8s ease-in-out infinite;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .text-high-contrast {
+    @apply text-foreground font-semibold tracking-wide;
+  }
+}
+
+@keyframes voicePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes voiceWave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
